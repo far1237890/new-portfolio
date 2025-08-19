@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farhath Kabeer - Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Portfolio of Farhath Kabeer — Data Analyst & MCA Graduate.">
+</head>
+<body>
+  <!-- Nav -->
+  <nav>
+    <div class="logo">Farhath <span>Kabeer</span></div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#internship">Internship</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- 3D Hero -->
+  <header class="hero3d">
+    <canvas id="three-canvas" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <h1>Farhath Kabeer</h1>
+      <p>Data Analyst • MCA Graduate</p>
+      <p class="contact">📞 +91 8891439873 &nbsp;|&nbsp; ✉️ farhathkabeer30@gmail.com &nbsp;|&nbsp; 📍 Alappuzha</p>
+      <p><a class="btn" href="https://www.linkedin.com/in/farhath-kabeer-710351350/" target="_blank" rel="noopener">LinkedIn Profile</a></p>
+      <noscript><small class="nojs">Enable JavaScript to see the 3D background.</small></noscript>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Motivated and detail-oriented MCA graduate with a solid foundation in computer science, programming, and software development.
+        Proficient in Java, Python, and SQL with hands-on experience in web development and database management. Strong problem-solving
+        abilities, eagerness to learn, and excellent team collaboration skills.
+      </p>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul>
+        <li><strong>MCA</strong>, MG University, 2024–2026</li>
+        <li><strong>BCA</strong>, MG University, 2021–2024</li>
+      </ul>
+    </section>
+
+    <section id="internship">
+      <h2>Internship</h2>
+      <p><strong>Full Stack Development Intern</strong> – Byteminders (2025 – Present)</p>
+      <ul>
+        <li>Developed full-stack web applications with database integration and deployment.</li>
+        <li>Contributed to end-to-end application cycles.</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul>
+        <li><strong>Taxi Service App (Sep 2024):</strong> Python front-end, MySQL backend, Android interface.</li>
+        <li><strong>Food Ordering Website (Aug 2022):</strong> HTML frontend with PHP backend.</li>
+        <li><strong>AI-Enhanced Data Visualization (STTP 2024):</strong> Visual data representation using AI techniques.</li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p>Paper titled <strong>"The Mindful Matrix"</strong> published in IRJAEM (2025)</p>
+    </section>
+
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <ul>
+        <li>NPTEL - Cloud Computing</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Programming:</strong> C, Python, HTML, PHP, SQL</li>
+        <li><strong>Soft Skills:</strong> Communication, Leadership, Adaptability</li>
+        <li><strong>Languages:</strong> English, Malayalam, Tamil</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <p>📧 Email: <a href="mailto:farhathkabeer30@gmail.com">farhathkabeer30@gmail.com</a></p>
+      <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/farhath-kabeer-710351350/" target="_blank" rel="noopener">linkedin.com/in/farhath</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Farhath Kabeer | All Rights Reserved</p>
+  </footer>
+
+  <!-- THREE.js (module) -->
+  <script type="module">
+    // Import Three.js from CDN (version pinned for stability)
+    import * as THREE from 'https://unpkg.com/three@0.158.0/build/three.module.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.158.0/examples/jsm/controls/OrbitControls.js';
+
+    const canvas = document.getElementById('three-canvas');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scene setup
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220); // fallback; gradient handled by CSS
+
+    const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+    camera.position.set(0, 0, 5);
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    // Lights
+    const hemi = new THREE.HemisphereLight(0xddeeff, 0x0b1220, 0.8);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+    keyLight.position.set(5, 5, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x44aaff, 0.8, 20);
+    rimLight.position.set(-6, -2, -2);
+    scene.add(rimLight);
+
+    // Globe (wireframe + subtle surface)
+    const globeGroup = new THREE.Group();
+    scene.add(globeGroup);
+
+    const globeGeo = new THREE.SphereGeometry(1.3, 64, 64);
+    const globeMat = new THREE.MeshStandardMaterial({
+      color: 0x0f6fec,
+      metalness: 0.2,
+      roughness: 0.5,
+      opacity: 0.15,
+      transparent: true
+    });
+    const globeMesh = new THREE.Mesh(globeGeo, globeMat);
+    globeGroup.add(globeMesh);
+
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0x6bbcff,
+      wireframe: true,
+      opacity: 0.7,
+      transparent: true
+    });
+    const wireMesh = new THREE.Mesh(globeGeo, wireMat);
+    globeGroup.add(wireMesh);
+
+    // Particles shell
+    const count = 1200;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      // random points on/near sphere shell
+      const u = Math.random();
+      const v = Math.random();
+      const theta = 2 * Math.PI * u;
+      const phi = Math.acos(2 * v - 1);
+      const r = 1.6 + (Math.random() * 0.25 - 0.125);
+      positions[i*3 + 0] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i*3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i*3 + 2] = r * Math.cos(phi);
+    }
+    const ptsGeo = new THREE.BufferGeometry();
+    ptsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const ptsMat = new THREE.PointsMaterial({ size: 0.01, color: 0x99ccff });
+    const points = new THREE.Points(ptsGeo, ptsMat);
+    scene.add(points);
+
+    // Subtle rotation target driven by mouse
+    let targetX = 0, targetY = 0;
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 2 - 1;
+      const y = (e.clientY / window.innerHeight) * 2 - 1;
+      targetX = x * 0.25;
+      targetY = y * 0.25;
+    }, { passive: true });
+
+    // Resize handling
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, rect.width);
+      const h = Math.max(300, rect.height);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    // Optional controls (disabled by default for a clean feel)
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableRotate = false;
+
+    let rafId;
+    function animate() {
+      // gentle auto-rotation
+      globeGroup.rotation.y += 0.0025;
+      points.rotation.y -= 0.0015;
+
+      // ease towards mouse target
+      globeGroup.rotation.x += (targetY - globeGroup.rotation.x) * 0.03;
+      globeGroup.rotation.y += (targetX - globeGroup.rotation.y) * 0.02;
+
+      renderer.render(scene, camera);
+      rafId = requestAnimationFrame(animate);
+    }
+
+    // Respect reduced motion
+    if (!prefersReduced) {
+      resize();
+      animate();
+    } else {
+      resize();
+      renderer.render(scene, camera);
+    }
+
+    // Clean up on page hide
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(rafId);
+      } else if (!prefersReduced) {
+        animate();
+      }
+    });
+  </script>
+</body>
+</html>
